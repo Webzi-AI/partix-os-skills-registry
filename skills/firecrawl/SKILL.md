@@ -70,26 +70,32 @@ Firecrawl credits; pick the cheapest tool that answers the task.
 
 ## The usual workflow
 
-1. Unknown URL: `firecrawl_search`. Known URL: `firecrawl_scrape`. A document:
+1. Plan the calls the task needs, cheapest first, and check `firecrawl_credit_usage`
+   (free).
+2. **Ask a person** with the plan, its rough cost in credits and the credits left. Run
+   nothing that spends credits before they agreed; their agreement covers that plan, not
+   more.
+3. Unknown URL: `firecrawl_search`. Known URL: `firecrawl_scrape`. A document:
    `firecrawl_parse`.
-2. Need the pages of one site: `firecrawl_map` first and pick the URLs. Then, after a
-   person agreed to the cost, `firecrawl_scrape` them or `firecrawl_crawl` with `limit`,
-   `includePaths` and `maxDiscoveryDepth` set.
-3. The answer spans several unknown sites: after a person agreed to the cost,
-   `firecrawl_agent` with a `prompt`, a JSON `schema` and `maxCredits`; read
-   `firecrawl_agent_status` until `completed` or `failed`.
-4. Keep the sources (URLs) with what you report.
+4. Need the pages of one site: `firecrawl_map` first and pick the URLs, then
+   `firecrawl_scrape` them, or `firecrawl_crawl` with `limit`, `includePaths` and
+   `maxDiscoveryDepth` set.
+5. The answer spans several unknown sites: `firecrawl_agent` with a `prompt`, a JSON
+   `schema` and `maxCredits`; read `firecrawl_agent_status` until `completed` or `failed`.
+6. The plan has to grow (more pages, another tool): ask again before you spend more.
+7. Keep the sources (URLs) with what you report.
 
 ## Rules and pitfalls
 
 - **Cheapest first**: search or scrape before map, map before crawl, crawl before agent.
 - **Bound every crawl** with `limit` (and paths or depth). Never crawl a whole domain
   "to see what is there".
-- **A person agrees before credits are spent beyond a quick lookup.** A single search,
-  scrape, map or parse the task needs may run directly. Anything bigger (a crawl, an agent
-  run, an interact session, enrichment, a batch of scrapes): check `firecrawl_credit_usage`,
-  then ask a person with the rough cost and the credits left, and run it only after they
-  agreed.
+- **No credits spent without a person's agreement.** Every call that spends credits
+  (search, scrape, map, parse, crawl, agent, interact, the special indexes, enrichment,
+  people and jobs search) runs only after a person agreed to the plan and its rough cost.
+  Free reads need no agreement: `firecrawl_credit_usage`, the status tools
+  (`firecrawl_check_crawl_status`, `firecrawl_agent_status`, `firecrawl_agent_activity`)
+  and reading monitors.
 - **Monitors**: create, update, run or delete one only after a person agreed to it. A
   monitor runs on a schedule and keeps spending; deleting one cannot be undone.
 - **Personal data** from `people_company_enrich` or `people_company_search` is used only for
