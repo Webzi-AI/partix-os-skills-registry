@@ -26,6 +26,12 @@ read this repository themselves.
 
 ## Rules
 
+The full rules for people and agents are in [`AGENTS.md`](AGENTS.md) (Claude Code reads it
+through `CLAUDE.md`). Check every skill before a push: `node scripts/check-skills.mjs`.
+
+In short:
+
+
 - Folder names: lowercase letters, digits and dashes (`incident-report`), at most 64
   characters; the same as the `name` in `SKILL.md`.
 - Never start a name with `partix-os-`: that prefix is Partix OS's own skills.
