@@ -14,8 +14,8 @@ Firecrawl credits; pick the cheapest tool that answers the task.
 - It is the app `firecrawl` in the MCP server `tools`.
 - Find a tool with `search` (namespace `firecrawl`), read its input with `describe`, then
   `call` it, or write an `execute` program when one result feeds the next call.
-- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` or
-  `describe` every time; never write one into a file or a skill.
+- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every
+  time; never write one into a file or a skill.
 - A big answer (a crawl, a long page, a dataset) goes to a file: call it from the shell with
   the skill `partix-os-tools`, then read the file.
 
@@ -72,10 +72,12 @@ Firecrawl credits; pick the cheapest tool that answers the task.
 
 1. Unknown URL: `firecrawl_search`. Known URL: `firecrawl_scrape`. A document:
    `firecrawl_parse`.
-2. Need the pages of one site: `firecrawl_map` first, pick the URLs, then `firecrawl_scrape`
-   them, or `firecrawl_crawl` with `limit`, `includePaths` and `maxDiscoveryDepth` set.
-3. The answer spans several unknown sites: `firecrawl_agent` with a `prompt`, a JSON
-   `schema` and `maxCredits`; read `firecrawl_agent_status` until `completed` or `failed`.
+2. Need the pages of one site: `firecrawl_map` first and pick the URLs. Then, after a
+   person agreed to the cost, `firecrawl_scrape` them or `firecrawl_crawl` with `limit`,
+   `includePaths` and `maxDiscoveryDepth` set.
+3. The answer spans several unknown sites: after a person agreed to the cost,
+   `firecrawl_agent` with a `prompt`, a JSON `schema` and `maxCredits`; read
+   `firecrawl_agent_status` until `completed` or `failed`.
 4. Keep the sources (URLs) with what you report.
 
 ## Rules and pitfalls
@@ -83,8 +85,11 @@ Firecrawl credits; pick the cheapest tool that answers the task.
 - **Cheapest first**: search or scrape before map, map before crawl, crawl before agent.
 - **Bound every crawl** with `limit` (and paths or depth). Never crawl a whole domain
   "to see what is there".
-- **Check credits before a big job** (a crawl over ~50 pages, an agent run, a batch of
-  enrichments) with `firecrawl_credit_usage`, and say what it will roughly cost.
+- **A person agrees before credits are spent beyond a quick lookup.** A single search,
+  scrape, map or parse the task needs may run directly. Anything bigger (a crawl, an agent
+  run, an interact session, enrichment, a batch of scrapes): check `firecrawl_credit_usage`,
+  then ask a person with the rough cost and the credits left, and run it only after they
+  agreed.
 - **Monitors**: create, update, run or delete one only after a person agreed to it. A
   monitor runs on a schedule and keeps spending; deleting one cannot be undone.
 - **Personal data** from `people_company_enrich` or `people_company_search` is used only for

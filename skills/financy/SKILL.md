@@ -14,8 +14,8 @@ reports. Creating customers, drafts or documents is done in Financy by a person.
 - It is the app `financy` in the MCP server `tools`.
 - Find a tool with `search` (namespace `financy`), read its input with `describe`, then
   `call` it, or write an `execute` program to page through results and sum them.
-- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` or
-  `describe` every time; never write one into a file or a skill.
+- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every
+  time; never write one into a file or a skill.
 - A big export goes to a file: call it from the shell with the skill `partix-os-tools`.
 
 ## Its tools, by job

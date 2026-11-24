@@ -14,8 +14,10 @@ so you wire it without guessing props. It ships its own agent skill.
 - It is the app `reui` in the MCP server `tools`.
 - Find a tool with `search` (namespace `reui`), read its input with `describe`, then
   `call` it.
-- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` or
-  `describe` every time; never write one into a file or a skill.
+- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every
+  time; never write one into a file or a skill.
+- A big answer goes to a file: call the tool from the shell with the skill
+  `partix-os-tools`, then read the file. Never retype a tool's answer.
 - Read ReUI's own guide first with `get_agent_skill` (no topic: the core workflow and the
   topic index; with a topic: that part). Where it is more detailed than this skill,
   follow it.

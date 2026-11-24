@@ -14,8 +14,8 @@ free; Cue+ components need a plan, and a monthly plan opens them with limited un
 - It is the app `cuewebsitecomponents` in the MCP server `tools`.
 - Find a tool with `search` (namespace `cuewebsitecomponents`), read its input with
   `describe`, then `call` it.
-- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` or
-  `describe` every time; never write one into a file or a skill.
+- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every
+  time; never write one into a file or a skill.
 - A component's code is a big answer: fetch it from the shell with the skill
   `partix-os-tools` so it lands in a file whole. Never retype it.
 
