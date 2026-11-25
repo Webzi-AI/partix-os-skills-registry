@@ -38,3 +38,19 @@ In short:
 - No secrets in a skill, ever. A skill that needs a service uses the project's tools
   (the `tools` MCP server), which hold the credentials.
 - Keep a skill small: Partix OS refuses a skill larger than 1 MB or with more than 100 files.
+
+## Third-party skills
+
+Copied verbatim from [snapcndev/snapcn](https://github.com/snapcndev/snapcn) (now
+`shadcn-labs/snapcn`), MIT license, at commit `3f09f3a5fa0ee8ef7aea5e0680578471f9fdd339`.
+Each folder carries upstream's `LICENSE`; nothing else differs from upstream.
+
+| Here | Upstream path | For |
+|---|---|---|
+| `skills/snapcn/` | `skills/snapcn/` | Building Remotion videos from snapcn components |
+| `skills/interactivity-best-practices/` | `.claude/skills/interactivity-best-practices/` | Remotion animations that stay editable |
+| `skills/apple-design/` | `.claude/skills/apple-design/` | Apple-style design and motion for websites |
+
+To refresh: clone the upstream repository at a newer commit, copy these folders again
+(keep the `LICENSE` files), update the commit above, and review the diff in a pull request.
+Do not edit the copied files here.
