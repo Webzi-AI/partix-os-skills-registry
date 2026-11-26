@@ -6,7 +6,20 @@ metadata:
   user-invocable: "false"
 ---
 
-> **ReUI skill version `68f0e6fa91`.** If the ReUI MCP's `get_agent_skill` reports a newer `version`, re-run the ReUI installer in the mode it was installed with to update this skill: `get_agent_skill` -> `install.recommended` from the project root, with `REUI_GLOBAL=1` before `node` when this file is `~/.claude/skills/reui/SKILL.md` or `~/.agents/skills/reui/SKILL.md` (a global install). Cloud/tools-only agents have no local file and always read the latest - they can ignore this.
+> **ReUI skill version `68f0e6fa91`**, copied into the company's skills registry. Never run the ReUI installer.
+> If `get_agent_skill` reports a newer `version`, mention it in your hand-in: updates come only through the registry and a person's approval.
+
+## Reaching ReUI here
+
+- ReUI is the app `reui` in the MCP server `tools`; "the ReUI MCP" in these files means it.
+- Find a tool with `search` (namespace `reui`), read its input with `describe`, then `call` it.
+- A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every time; never write it into a file.
+- A large answer goes to a file: call the tool from the shell with the skill `partix-os-tools`, then read the file. Never retype a tool's answer.
+- The topic files are in this folder: open them; `get_agent_skill` is not needed for them.
+- The license (`REUI_LICENSE_KEY`) is in the project's environment: never print it, copy it or commit it. Without Pro or Ultimate, use free items.
+- A tool refuses or asks to connect again: say so in one sentence and go on without it.
+- A call pauses for approval: show the request to the person and resume it once they answer; never repeat the call.
+- Never set up a direct ReUI MCP connection.
 
 # ReUI
 

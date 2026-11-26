@@ -41,6 +41,8 @@ In short:
 
 ## Third-party skills
 
+### snapcn
+
 Copied verbatim from [snapcndev/snapcn](https://github.com/snapcndev/snapcn) (now
 `shadcn-labs/snapcn`), MIT license, at commit `3f09f3a5fa0ee8ef7aea5e0680578471f9fdd339`.
 Each folder carries upstream's `LICENSE`; nothing else differs from upstream.
@@ -54,3 +56,22 @@ Each folder carries upstream's `LICENSE`; nothing else differs from upstream.
 To refresh: clone the upstream repository at a newer commit, copy these folders again
 (keep the `LICENSE` files), update the commit above, and review the diff in a pull request.
 Do not edit the copied files here.
+
+### ReUI
+
+`skills/reui/` is ReUI's official agent skill: the bundle at
+`https://mcp.reui.io/api/skills/download` (JSON `{version, files}`, the one ReUI's installer
+serves), version `68f0e6fa91`, fetched 2026-11-26. ReUI publishes no license file for it; it
+was copied with a person's approval.
+
+Every file is as served, except two local changes in `SKILL.md`:
+
+1. The opening note no longer tells agents to re-run ReUI's installer: updates come only
+   through this registry and a person's approval.
+2. A section `## Reaching ReUI here` after it: ReUI through the `tools` MCP server, the
+   license key kept out of files, and no direct ReUI MCP connection.
+
+To refresh: fetch the URL above into an empty folder outside the repository (never run the
+installer), write each `files[].path` under `skills/reui/`, re-apply both changes, update
+the version and date here, and review the diff in a pull request. Make no other edits to
+these files.
