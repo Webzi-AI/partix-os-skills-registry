@@ -75,3 +75,37 @@ To refresh: fetch the URL above into an empty folder outside the repository (nev
 installer), write each `files[].path` under `skills/reui/`, re-apply both changes, update
 the version and date here, and review the diff in a pull request. Make no other edits to
 these files.
+
+### ui-perspective-stills
+
+Based on [pritamux/ui-perspective-shots](https://github.com/pritamux/ui-perspective-shots),
+MIT license, at commit `907a4b54cdb197972c0149c8451cc16f246dba58`. `skills/ui-perspective-stills/`
+carries upstream's `LICENSE`.
+
+| Here | Upstream path | For |
+|---|---|---|
+| `skills/ui-perspective-stills/SKILL.md` | `skills/ui-perspective-shots/SKILL.md` | The process and the camera rules for stills |
+| `skills/ui-perspective-stills/scripts/` | `skills/ui-perspective-shots/kit/` | Capture, flat check, measure and render scripts, the stage |
+| `skills/ui-perspective-stills/examples/` | `examples/` | A static demo app and its project |
+
+This is a local version that makes stills only; videos stay with our other skills and tools.
+The changes from upstream:
+
+1. Renamed, so an agent does not pick it for a video; the description says "Not for videos".
+2. `kit/` is `scripts/`; `motion.py`, `media/` and upstream's README are left out.
+3. `SKILL.md`: a section `## Running it here` (Chromium through `CHROME`, only a test copy on
+   `127.0.0.1` with made-up data, no app address in `shots.config.json`, the project folder
+   outside every repository); everything about reels, motion, camera moves and video
+   removed; a new review-and-render section for stills.
+4. `capture.cjs`, `flat.cjs`, `measure.cjs` use `CHROME` as the browser path when it is set.
+5. `run.js` publishes only `stillAt(n)`; `render.cjs` renders only `stills <n,…>` (no ffmpeg).
+6. The demo's `project.js` keeps only `STILLS` and `FLAT_STATE`; its `shots.config.json`
+   uses `127.0.0.1`.
+
+`engine.js`, the demo app and `LICENSE` are as upstream (`engine.js` still holds the
+camera-move helpers and two comments that mention reels and videos).
+
+To refresh: clone the upstream repository into an empty folder outside this repository (never
+run `npx skills add`), compare its new commit with the one above (`git diff <old> <new>`),
+carry the fixes over by hand into the files here, update the commit above, and review the
+diff in a pull request.
