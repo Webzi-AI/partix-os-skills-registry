@@ -69,7 +69,8 @@ Every file is as served, except two local changes in `SKILL.md`:
 1. The opening note no longer tells agents to re-run ReUI's installer: updates come only
    through this registry and a person's approval.
 2. A section `## Reaching ReUI here` after it: ReUI through the `tools` MCP server, the
-   license key kept out of files, and no direct ReUI MCP connection.
+   license key read from the project's secrets (`~/.partix-secrets/env`, loaded in the
+   install command) and kept out of files, and no direct ReUI MCP connection.
 
 To refresh: fetch the URL above into an empty folder outside the repository (never run the
 installer), write each `files[].path` under `skills/reui/`, re-apply both changes, update
