@@ -16,7 +16,9 @@ metadata:
 - A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every time; never write it into a file.
 - A large answer goes to a file: call the tool from the shell with the skill `partix-os-tools`, then read the file. Never retype a tool's answer.
 - The topic files are in this folder: open them; `get_agent_skill` is not needed for them.
-- The license (`REUI_LICENSE_KEY`) is in the project's environment: never print it, copy it or commit it. Without Pro or Ultimate, use free items.
+- The license (`REUI_LICENSE_KEY`) is one of the project's secrets, in `~/.partix-secrets/env`: it is **not** in your shell's environment. See whether the project has it with `grep -q '^export REUI_LICENSE_KEY=' ~/.partix-secrets/env 2>/dev/null && echo set`.
+- Install a Pro block or a Motion Icon with the secrets loaded in the same command: `set -a; . ~/.partix-secrets/env; set +a; npx shadcn@latest add @reui/<name> --yes`. `components.json` keeps the header form from `rules/cli.md` with the `${REUI_LICENSE_KEY}` placeholder; never write the key into `.env.local` or any other file, never print it, copy it or commit it.
+- No key on the project, or an install answers 401/403: use free items, and say in your hand-in that a person can add `REUI_LICENSE_KEY` on the project's Sandbox tab (Secrets). Never ask for the key in the thread.
 - A tool refuses or asks to connect again: say so in one sentence and go on without it.
 - A call pauses for approval: show the request to the person and resume it once they answer; never repeat the call.
 - Never set up a direct ReUI MCP connection.
