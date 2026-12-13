@@ -17,7 +17,7 @@ Firecrawl credits; pick the cheapest tool that answers the task.
 - A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every
   time; never write one into a file or a skill.
 - A big answer (a crawl, a long page, a dataset) goes to a file: call it from the shell with
-  the skill `partix-os-tools`, then read the file.
+  the skill `spacework-tools`, then read the file.
 
 ## Its tools, by job
 

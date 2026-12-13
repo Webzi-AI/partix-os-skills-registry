@@ -18,7 +18,7 @@ premium items need a premium plan.
 - A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every
   time; never write one into a file or a skill.
 - A template's payload is a big answer: fetch it from the shell with the skill
-  `partix-os-tools` so it lands in a file whole. Never retype it.
+  `spacework-tools` so it lands in a file whole. Never retype it.
 
 ## Its tools, by job
 

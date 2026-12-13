@@ -16,7 +16,7 @@ company's money**. Looking (models, quotes, balance, history) is free.
 - A call's input is the tool's own fields, directly (no `accountId`, no `input` wrapper):
   check the signature with `describe`.
 - A big answer goes to a file: call the tool from the shell with the skill
-  `partix-os-tools`, then read the file. Never retype a tool's answer.
+  `spacework-tools`, then read the file. Never retype a tool's answer.
 - The app ships its own skill: read it with `skills` (`app: "vidlab"`, `name: "vidlab"`)
   before your first `generate`. This skill keeps its order.
 

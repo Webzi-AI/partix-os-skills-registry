@@ -14,7 +14,7 @@ metadata:
 - ReUI is the app `reui` in the MCP server `tools`; "the ReUI MCP" in these files means it.
 - Find a tool with `search` (namespace `reui`), read its input with `describe`, then `call` it.
 - A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every time; never write it into a file.
-- A large answer goes to a file: call the tool from the shell with the skill `partix-os-tools`, then read the file. Never retype a tool's answer.
+- A large answer goes to a file: call the tool from the shell with the skill `spacework-tools`, then read the file. Never retype a tool's answer.
 - The topic files are in this folder: open them; `get_agent_skill` is not needed for them.
 - The license (`REUI_LICENSE_KEY`) is one of the project's secrets, in `~/.partix-secrets/env`: it is **not** in your shell's environment. See whether the project has it with `grep -q '^export REUI_LICENSE_KEY=' ~/.partix-secrets/env 2>/dev/null && echo set`.
 - Install a Pro block or a Motion Icon with the secrets loaded in the same command: `set -a; . ~/.partix-secrets/env; set +a; npx shadcn@latest add @reui/<name> --yes`. `components.json` keeps the header form from `rules/cli.md` with the `${REUI_LICENSE_KEY}` placeholder; never write the key into `.env.local` or any other file, never print it, copy it or commit it.
