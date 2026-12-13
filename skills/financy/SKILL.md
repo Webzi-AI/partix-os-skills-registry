@@ -16,7 +16,7 @@ reports. Creating customers, drafts or documents is done in Financy by a person.
   `call` it, or write an `execute` program to page through results and sum them.
 - A call's input is `{ accountId, input: { ... } }`. Take `accountId` from `search` every
   time; never write one into a file or a skill.
-- A big export goes to a file: call it from the shell with the skill `partix-os-tools`.
+- A big export goes to a file: call it from the shell with the skill `spacework-tools`.
 
 ## Its tools, by job
 
